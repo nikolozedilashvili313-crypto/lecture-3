@@ -24,6 +24,8 @@ class Book(Base):
     author: Mapped[str] = mapped_column(String(255), nullable=False)
     published_year: Mapped[int] = mapped_column(Integer, nullable=True)
     is_available: Mapped[bool] = mapped_column(Boolean, default=True)
+    page_count: Mapped[int] = mapped_column(Integer, nullable=True)
+    isbn: Mapped[str] = mapped_column(String(20), unique=True, nullable=True)
 
     def __repr__(self):
         status = "ხელმისაწვდომია" if self.is_available else "გაცემულია"
@@ -32,6 +34,13 @@ class Book(Base):
             f"({self.published_year}) | {status}"
         )
 
+
+class Reader(Base):
+    __tablename__ = "readers"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    full_name: Mapped[str] = mapped_column(String(255), nullable=False)
+    email: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
 
 
 def init_db():
@@ -100,7 +109,7 @@ def print_books(books):
 
 
 def main():
-    init_db()
+    #init_db()
 
     if not get_all_books():
         add_book("ვეფხისტყაოსანი", "შოთა რუსთაველი", 1200)
